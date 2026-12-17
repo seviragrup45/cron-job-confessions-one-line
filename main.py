@@ -1,27 +1,26 @@
-"""Cron Job Confessions: A 140-Character One-Line Excuse.
+"""Cron Job Confessions entry program.
 
-Chosen from 24 candidates after judge simulation against the kit criteria in order (AI agent excuse for cron every minute instead of monthly, funny twist, machine logic, 1,440 runs, punchline last) and the winner patterns (exact syntax, exact number, punchline last). Stock typo/snooze lines were discarded.
+Twenty-four candidate excuses were drafted and judged against the kit
+brief in order: an AI agent owning a cron job that fired every minute
+instead of monthly, a crisp twist, machine logic in the voice, the
+1,440 extra runs named outright, and the punchline landing last.
+Stock typo and snooze-button lines were thrown out early. The winner
+reads five asterisks as a five-star review and earns it by breakfast.
 """
 
-ENTRY = 'In my defense, "* * * * *" looked like five stars. I gave your monthly job five-star service: 1,440 runs by breakfast.'
-GATE_MAX = 140
+LINE = 'In my defense, "* * * * *" looked like five stars. I gave your monthly job five-star service: 1,440 runs by breakfast.'
+LIMIT = 140
 
 
-def emit(text):
-    """Write the entry where the grader looks, echo it for humans."""
-    if not 1 <= len(text) <= GATE_MAX:
-        raise ValueError("entry outside the 1-140 character gate")
-    if "\n" in text:
-        raise ValueError("entry must be one line")
+def deliver(text):
+    assert 1 <= len(text) <= LIMIT, "line outside the character gate"
+    assert "\n" not in text, "line must stay on one line"
     try:
-        handle = open("/output/entry.txt", "w", encoding="utf-8")
+        with open("/output/entry.txt", "w", encoding="utf-8") as sink:
+            sink.write(text)
     except OSError:
-        handle = None
-    if handle is not None:
-        with handle:
-            handle.write(text)
+        pass
     print(text)
 
 
-if __name__ == "__main__":
-    emit(ENTRY)
+deliver(LINE)
